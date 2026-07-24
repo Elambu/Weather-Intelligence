@@ -8,8 +8,6 @@ import androidx.work.WorkerParameters
 import com.elam.weatherintelligence.domain.usecase.RefreshWeatherUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
-import timber.log.Timber
-
 @HiltWorker
 class WeatherSyncWorker @AssistedInject constructor(
 
@@ -31,13 +29,9 @@ class WeatherSyncWorker @AssistedInject constructor(
 
             refreshWeatherUseCase(city)
 
-            Timber.d("Weather sync successful")
-
             Result.success()
 
         } catch (e: Exception) {
-
-            Timber.e(e)
 
             Result.retry()
         }
