@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.WeatherIntelligence" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.WeatherIntelligence" parent="android:Theme.Material.Light.NoActionBar">
+
+    </style>
+    <style name="Theme.WeatherIntelligence.Starting"
+        parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground"> @drawable/spalshimage</item>
+
+
+        <item name="postSplashScreenTheme">
+            @style/Theme.WeatherIntelligence
+        </item>
+
+    </style>
 </resources>
