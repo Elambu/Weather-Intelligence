@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.compose.compiler)
@@ -9,12 +8,12 @@ plugins {
 android {
     namespace = "com.elam.weatherintelligence"
 
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.elam.weatherintelligence"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }
@@ -75,12 +74,8 @@ dependencies {
 
     implementation(libs.coil.compose)
 
-    implementation(libs.timber)
     implementation(libs.play.services.location)
 
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
     implementation(libs.lottie.compose)
 
     ksp(libs.androidx.hilt.compiler)

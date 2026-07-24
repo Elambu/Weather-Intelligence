@@ -6,11 +6,8 @@
     </style>
     <style name="Theme.WeatherIntelligence.Starting"
         parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenBackground"> @drawable/spalshimage</item>
 
-        <item name="windowSplashScreenAnimatedIcon">
-            @drawable/weather_logo
-        </item>
 
         <item name="postSplashScreenTheme">
             @style/Theme.WeatherIntelligence

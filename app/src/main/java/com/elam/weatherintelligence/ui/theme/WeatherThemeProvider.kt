@@ -23,8 +23,8 @@ object WeatherThemeProvider {
                 WeatherColors.Rainy
 
 
-            weather.contains("sunny") ||
-                    weather.contains("clear") ->
+            weather.contains("sunny")
+                    ->
                 WeatherColors.Sunny
 
             weather.contains("cloud") ||
@@ -32,7 +32,8 @@ object WeatherThemeProvider {
                 WeatherColors.Cloudy
 
             weather.contains("mist") ||
-                    weather.contains("fog") ->
+                    weather.contains("fog") ||
+                    weather.contains("clear") ->
                 WeatherColors.Cloudy
 
             else ->

@@ -27,27 +27,25 @@ import coil.compose.AsyncImage
 import com.elam.weatherintelligence.domain.model.Weather
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.graphicsLayer
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.platform.LocalLocale
 
 @Composable
 fun WeatherHeroSection(
     weather: Weather
 ) {
-    val temperature = remember { Animatable(0f) }
-
-    LaunchedEffect(weather.temperature) {
-        temperature.animateTo(
-            targetValue = weather.temperature.toFloat(),
-            animationSpec = tween(
-                durationMillis = 1500
-            )
-        )
-    }
+    val animatedTemperature by animateFloatAsState(
+        targetValue = weather.temperature.toFloat(),
+        animationSpec = tween(1500),
+        label = "temperature"
+    )
 
 
     Column(
@@ -64,7 +62,7 @@ fun WeatherHeroSection(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "${temperature.value.toInt()}°",
+            text = "${animatedTemperature.toInt()}°",
             fontSize = 72.sp,
             fontWeight = FontWeight.ExtraBold,
             color = Color.White
@@ -105,7 +103,7 @@ fun WeatherHeroSection(
             text = "Updated ${
                 SimpleDateFormat(
                     "hh:mm a",
-                    Locale.getDefault()
+                    LocalLocale.current.platformLocale
                 ).format(Date(weather.updatedAt))
             }",
             color = Color.White.copy(alpha = 0.75f),

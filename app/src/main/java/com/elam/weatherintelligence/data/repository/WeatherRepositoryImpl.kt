@@ -9,7 +9,7 @@ import com.elam.weatherintelligence.data.mapper.toHourlyEntities
 import com.elam.weatherintelligence.data.remote.api.WeatherApi
 import com.elam.weatherintelligence.domain.model.Weather
 import com.elam.weatherintelligence.domain.repository.WeatherRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull

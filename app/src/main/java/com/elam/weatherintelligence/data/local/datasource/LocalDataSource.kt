@@ -6,7 +6,7 @@ import com.elam.weatherintelligence.data.local.dao.WeatherDao
 import com.elam.weatherintelligence.data.local.entity.DailyWeatherEntity
 import com.elam.weatherintelligence.data.local.entity.HourlyWeatherEntity
 import com.elam.weatherintelligence.data.local.entity.WeatherEntity
-import jakarta.inject.Inject
+import javax.inject.Inject
 
 class LocalDataSource @Inject constructor(
     private val weatherDao: WeatherDao,
