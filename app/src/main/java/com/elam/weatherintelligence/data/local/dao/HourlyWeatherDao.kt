@@ -16,6 +16,6 @@ interface HourlyWeatherDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<HourlyWeatherEntity>)
 
-    @Query("DELETE FROM hourly_weather WHERE city = :city")
-    suspend fun clear(city: String)
+    @Query("DELETE FROM hourly_weather")
+    suspend fun clear()
 }

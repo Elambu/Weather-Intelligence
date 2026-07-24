@@ -20,7 +20,6 @@ fun AppNavHost() {
         composable(Screen.Home.route) {
             HomeScreen(navController = navController)
         }
-
         composable(Screen.Search.route) {
             SearchScreen(navController = navController)
         }

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.elam.weatherintelligence.core.database.WeatherDatabase
 import com.elam.weatherintelligence.data.local.dao.HourlyWeatherDao
+import com.elam.weatherintelligence.data.local.dao.DailyWeatherDao
 import com.elam.weatherintelligence.data.local.dao.WeatherDao
 import dagger.Module
 import dagger.Provides
@@ -44,4 +45,9 @@ object DatabaseModule {
     fun provideHourlyWeatherDao(
         database: WeatherDatabase
     ): HourlyWeatherDao = database.hourlyWeatherDao()
+
+    @Provides
+    fun provideDailyWeatherDao(
+        database: WeatherDatabase
+    ): DailyWeatherDao = database.dailyWeatherDao()
 }

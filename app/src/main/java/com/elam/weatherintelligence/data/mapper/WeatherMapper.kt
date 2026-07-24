@@ -1,8 +1,10 @@
 package com.elam.weatherintelligence.data.mapper
 
+import com.elam.weatherintelligence.data.local.entity.DailyWeatherEntity
 import com.elam.weatherintelligence.data.local.entity.HourlyWeatherEntity
 import com.elam.weatherintelligence.data.local.entity.WeatherEntity
 import com.elam.weatherintelligence.data.remote.dto.ForecastResponse
+import com.elam.weatherintelligence.domain.model.DailyWeather
 import com.elam.weatherintelligence.domain.model.HourlyWeather
 import com.elam.weatherintelligence.domain.model.Weather
 
@@ -50,6 +52,27 @@ fun ForecastResponse.toHourlyEntities(): List<HourlyWeatherEntity> {
     }
 }
 
+fun ForecastResponse.toDailyEntities(): List<DailyWeatherEntity> {
 
+    return forecast.forecastDays.map { day ->
+
+        DailyWeatherEntity(
+            city = location.name,
+            date = day.date,
+            maxTemp = day.day.maxTemp,
+            minTemp = day.day.minTemp,
+            condition = day.day.condition.text,
+            icon = "https:${day.day.condition.icon}"
+        )
+    }
+}
+
+fun DailyWeatherEntity.toDomain() = DailyWeather(
+    date = date,
+    maxTemp = maxTemp,
+    minTemp = minTemp,
+    condition = condition,
+    icon = icon
+)
 
 

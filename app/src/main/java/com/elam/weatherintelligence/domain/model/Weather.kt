@@ -20,5 +20,7 @@ data class Weather(
 
     val updatedAt: Long,
 
-    val hourly: List<HourlyWeather> = emptyList()
+    val hourly: List<HourlyWeather> = emptyList(),
+
+    val daily: List<DailyWeather> = emptyList()
 )

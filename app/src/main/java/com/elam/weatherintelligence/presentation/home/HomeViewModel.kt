@@ -2,8 +2,10 @@ package com.elam.weatherintelligence.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.elam.weatherintelligence.core.location.LocationTracker
 import com.elam.weatherintelligence.domain.usecase.GetWeatherUseCase
 import com.elam.weatherintelligence.domain.usecase.RefreshWeatherUseCase
+import com.elam.weatherintelligence.domain.usecase.ShouldRefreshWeatherUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +17,9 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val getWeatherUseCase: GetWeatherUseCase,
-    private val refreshWeatherUseCase: RefreshWeatherUseCase
+    private val refreshWeatherUseCase: RefreshWeatherUseCase,
+    private val shouldRefreshWeatherUseCase: ShouldRefreshWeatherUseCase,
+    private val locationTracker: LocationTracker
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeState(isLoading = true))
@@ -25,22 +29,28 @@ class HomeViewModel @Inject constructor(
 
     init {
 
+        refresh("Chennai")
         viewModelScope.launch {
 
             getWeatherUseCase().collect { weather ->
 
+                if (shouldRefreshWeatherUseCase(weather.updatedAt)) {
+                    refresh(weather.city)
+                }
                 _state.update {
-
                     it.copy(
                         weather = weather,
                         hourly = weather.hourly,
+                        daily = weather.daily,
                         isLoading = false
                     )
                 }
+
             }
         }
 
-        refresh("Chennai")
+
+
     }
 
     fun onEvent(event: HomeEvent) {
@@ -51,7 +61,11 @@ class HomeViewModel @Inject constructor(
             }
 
             HomeEvent.Refresh -> {
-                refresh(currentCity)
+               refresh(currentCity)
+            }
+
+            HomeEvent.LoadCurrentLocation -> {
+                loadCurrentLocation()
             }
         }
     }
@@ -66,8 +80,10 @@ class HomeViewModel @Inject constructor(
 
                 _state.update {
                     it.copy(
-                        isLoading = false,
                         weather = weather,
+                        hourly = weather.hourly,
+                        daily = weather.daily,
+                        isLoading = false,
                         error = null
                     )
                 }
@@ -79,15 +95,47 @@ class HomeViewModel @Inject constructor(
 
         viewModelScope.launch {
 
+            _state.update {
+                it.copy(isRefreshing = true)
+            }
+
             try {
+
                 refreshWeatherUseCase(city)
+
             } catch (e: Exception) {
 
                 _state.update {
-                    it.copy(
-                        isLoading = false,
-                        error = e.message
-                    )
+                    it.copy(error = e.message)
+                }
+
+            } finally {
+
+                _state.update {
+                    it.copy(isRefreshing = false)
+                }
+            }
+        }
+    }
+
+
+    private fun loadCurrentLocation() {
+
+        viewModelScope.launch {
+
+            val location = locationTracker.getCurrentLocation()
+
+            if (location != null) {
+
+                val query = "${location.latitude},${location.longitude}"
+
+                currentCity = query
+                refresh(query)
+
+            } else {
+
+                _state.update {
+                    it.copy(error = "Unable to get current location")
                 }
             }
         }

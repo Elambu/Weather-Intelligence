@@ -42,10 +42,13 @@ dependencies {
     implementation(platform(libs.compose.bom))
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.hilt.common)
+    implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.androidx.lifecycle.viewmodel)
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.material3)
 
     implementation(libs.compose.ui)
     implementation(libs.compose.preview)
@@ -73,10 +76,15 @@ dependencies {
     implementation(libs.coil.compose)
 
     implementation(libs.timber)
+    implementation(libs.play.services.location)
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
+    implementation(libs.lottie.compose)
+
+    ksp(libs.androidx.hilt.compiler)
+    implementation(libs.androidx.core.splashscreen)
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
